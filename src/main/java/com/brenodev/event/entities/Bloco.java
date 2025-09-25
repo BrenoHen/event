@@ -18,18 +18,18 @@ public class Bloco {
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private Instant fim;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "atividade_id")
-    private Atividade atividades;
+    private Atividade atividade;
 
     public Bloco() {
     }
 
-    public Bloco(Integer id, Instant inicio, Instant fim, Atividade atividades) {
+    public Bloco(Integer id, Instant inicio, Instant fim, Atividade atividade) {
         this.id = id;
         this.inicio = inicio;
         this.fim = fim;
-        this.atividades = atividades;
+        this.atividade = atividade;
     }
 
     public Integer getId() {
@@ -56,11 +56,11 @@ public class Bloco {
         this.fim = fim;
     }
 
-    public Atividade getAtividades() {
-        return atividades;
+    public Atividade getAtividade() {
+        return atividade;
     }
 
     public void setAtividades(Atividade atividades) {
-        this.atividades = atividades;
+        this.atividade = atividades;
     }
 }

@@ -26,6 +26,13 @@ public class Atividade {
     public Atividade() {
     }
 
+    public Atividade(Integer id, String nome, String descricao, Double preco) {
+        this.id = id;
+        this.nome = nome;
+        this.descricao = descricao;
+        this.preco = preco;
+    }
+
     public Integer getId() {
         return id;
     }
