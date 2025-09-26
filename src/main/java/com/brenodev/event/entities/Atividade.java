@@ -73,4 +73,8 @@ public class Atividade {
     public List<Bloco> getBlocos() {
         return blocos;
     }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
 }
