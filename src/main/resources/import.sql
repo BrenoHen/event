@@ -21,27 +21,27 @@ INSERT INTO tb_participante_atividade(atividade_id, participante_id) VALUES (2, 
 INSERT INTO tb_participante_atividade(atividade_id, participante_id) VALUES (2, 4)
 
 --SUGESTAO DE CONSULTA
---SELECT
---    pa.participante_id,
---    p.id,
---    p.nome,
---    p.email,
---    pa.atividade_id,
---    a.id,
---    a.nome,
---    a.preco,
---    c.id,
---    c.descricao,
---    b.id,
---    b.inicio,
---    b.fim
---FROM
---    tb_participante_atividade AS pa
---INNER JOIN
---    tb_participante AS p ON pa.participante_id = p.id
---INNER JOIN
---    tb_atividade AS a ON a.id = pa.atividade_id
---INNER JOIN
---    tb_categoria AS c ON a.categoria_id = c.id
---INNER JOIN
---    tb_bloco AS b ON a.id = b.atividade_id;
+SELECT
+    pa.participante_id,
+    p.id,
+    p.nome,
+    p.email,
+    pa.atividade_id,
+    a.id,
+    a.nome,
+    a.preco,
+    c.id,
+    c.descricao,
+    b.id,
+    b.inicio,
+    b.fim
+FROM
+    tb_participante_atividade AS pa
+INNER JOIN
+    tb_participante AS p ON pa.participante_id = p.id
+INNER JOIN
+    tb_atividade AS a ON a.id = pa.atividade_id
+INNER JOIN
+    tb_categoria AS c ON a.categoria_id = c.id
+INNER JOIN
+    tb_bloco AS b ON a.id = b.atividade_id;
