@@ -2,7 +2,8 @@ package com.brenodev.event.entities;
 
 import jakarta.persistence.*;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -21,7 +22,11 @@ public class Atividade {
     private Double preco;
 
     @OneToMany(mappedBy = "atividade")
-    private Set<Bloco> blocos = new HashSet<>();
+    private List<Bloco> blocos = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
     public Atividade() {
     }
@@ -65,7 +70,7 @@ public class Atividade {
         this.preco = preco;
     }
 
-    public Set<Bloco> getBlocos() {
+    public List<Bloco> getBlocos() {
         return blocos;
     }
 }
